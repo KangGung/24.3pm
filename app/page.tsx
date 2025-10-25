@@ -82,14 +82,16 @@ export default function PreviewApp() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-b from-white/70 via-white/90 to-white">
       {/* Dev Preview Tabs */}
-      <div className="flex space-x-4 p-4 border-b sticky top-0 bg-white z-50">
+      <div className="flex space-x-2 sm:space-x-4 p-3 sm:p-4 border-b sticky top-0 bg-white/90 backdrop-blur z-50">
         {['home', 'event', 'profile', 'hostdash', 'hostnew'].map((t) => (
           <button
             key={t}
             onClick={() => setTab(t as any)}
-            className={`px-3 py-1 rounded ${tab === t ? 'bg-neutral-900 text-white' : 'bg-gray-100'}`}
+            className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
+              tab === t ? 'bg-neutral-900 text-white shadow-sm' : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+            }`}
           >
             {t}
           </button>
